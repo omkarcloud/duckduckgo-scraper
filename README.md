@@ -279,6 +279,6 @@ DuckDuckGo doesn't personalize results by user history, location biases, or trac
 
 Reach out anytime. We will solve your query within 1 working day.
 
-[![Contact Us on WhatsApp about DuckDuckGo Scraper](https://raw.githubusercontent.com/omkarcloud/assets/master/images/whatsapp-us.png)](https://api.whatsapp.com/send?phone=918178804274&text=I%20have%20a%20question%20about%20the%20DuckDuckGo%20Scraper%20API.)
+[![Contact Us on WhatsApp about DuckDuckGo Scraper](https://raw.githubusercontent.com/omkarcloud/assets/master/images/whatsapp-us.png)](https://www.omkar.cloud/l/duckduckgo-scraper-github-whatsapp)
 
-[![Contact Us on Email about DuckDuckGo Scraper](https://raw.githubusercontent.com/omkarcloud/assets/master/images/ask-on-email.png)](mailto:happy.to.help@omkar.cloud?subject=DuckDuckGo%20Scraper%20API%20Question)
+[![Contact Us on Email about DuckDuckGo Scraper](https://raw.githubusercontent.com/omkarcloud/assets/master/images/ask-on-email.png)](https://www.omkar.cloud/l/duckduckgo-scraper-github-email)
