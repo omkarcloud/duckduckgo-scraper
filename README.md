@@ -1,284 +1,153 @@
-![DuckDuckGo Scraper Featured Image](https://raw.githubusercontent.com/omkarcloud/duckduckgo-scraper/master/duckduckgo-scraper-featured-image.png)
+# 🚀 DuckDuckGo Scraper
 
-# DuckDuckGo Scraper API
+DuckDuckGo Scraper is a **free and open-source** scraper that gets you **unlimited** detailed DuckDuckGo data for free.
 
-Get real-time DuckDuckGo search results as structured JSON — organic results, knowledge panels, sponsored links, and related queries in one call. No headless browsers, no HTML parsing. 100 free requests/month.
+## ✨ What Can I Get?
 
-## Key Features
+- 🔎 **Up to 1,495 web results per search** — title, link, description, site name, date, sitelinks and rich snippets, plus the ads, product ads, knowledge panel and AI answer DuckDuckGo shows beside them
+- 🖼️ **500+ images per search** — full-size link, thumbnail, width, height, format and source page, with size, color, type, layout, license and date filters
+- 🎬 **200+ videos & 100+ news articles per search** — duration, views, publisher and publish date for videos; source, excerpt and publish time for news
+- 📍 **20 local businesses per search** — name, address, phone, website, rating, reviews, opening hours and coordinates, plus search suggestions as you type
 
-- Search DuckDuckGo by keyword or with operators (`site:`, `inurl:`, `intitle:`)
-- Get organic results with rank, title, URL, description, icon, dates, and sub-links
-- Knowledge panels with descriptions, images, attributes, and social links
-- Sponsored links with domains and sub-links
-- Related queries for keyword research
-- Limit/start pagination with built-in `next`/`previous` URLs
-- **100 requests/month on free tier**
-- Example Response:
-```json
-{
-    "rank": 1,
-    "title": "Mango: Nutrition, Health Benefits, and How to Eat It",
-    "url": "https://www.healthline.com/nutrition/mango",
-    "description": "Learn about the nutrients, antioxidants, and potential health benefits of mango, a tropical fruit with a low calorie density. Find out how to enjoy mango in various ways, such as smoothies, salads, or desserts.",
-    "icon": "https://external-content.duckduckgo.com/ip3/www.healthline.com.ico",
-    "date_text": "Jun 2, 2025",
-    "published_at": "2025-06-02T00:00:00.0000000"
-}
-```
-
-## Get API Key
-
-Create an account at [omkar.cloud](https://www.omkar.cloud/auth/sign-up?redirect=/api-key) to get your API key.
-
-It takes just 2 minutes to sign up. You get 100 free requests every month for DuckDuckGo search results.
-
-This is a well built product, and your search for the best DuckDuckGo Scraper API ends right here.
-
-
-## Quick Start
-
-```bash
-curl -X GET "https://duckduckgo-scraper.omkar.cloud/duckduckgo/search?query=mango" \
-  -H "API-Key: YOUR_API_KEY"
-```
+## 🔎 Example: A Full DuckDuckGo Search
 
 ```json
 {
-  "result_count": 10,
-  "limit": 10,
-  "start": 0,
-  "next": "https://duckduckgo-scraper.omkar.cloud/duckduckgo/search?query=mango&start=10&limit=10",
-  "previous": null,
+  "query": "macbook air",
   "results": [
     {
       "rank": 1,
-      "title": "Mango USA - Sale | Online fashion",
-      "url": "https://shop.mango.com/us/en",
-      "description": "SALE - Discover the latest in fashion, footwear and accessories at Mango.",
-      "icon": "https://external-content.duckduckgo.com/ip3/shop.mango.com.ico"
-    }
-  ]
-}
-```
-
-## Quick Start (Python)
-
-```bash
-pip install requests
-```
-
-```python
-import requests
-
-response = requests.get(
-    "https://duckduckgo-scraper.omkar.cloud/duckduckgo/search",
-    params={"query": "mango", "limit": 10},
-    headers={"API-Key": "YOUR_API_KEY"}
-)
-
-print(response.json())
-```
-
-
-## API Reference
-
-### Web Search
-
-```
-GET https://duckduckgo-scraper.omkar.cloud/duckduckgo/search
-```
-
-#### Parameters
-
-| Parameter | Required | Default | Description |
-|-----------|----------|---------|-------------|
-| `query` | Yes | — | Search query. Keywords, phrases, or operators like `site:`, `inurl:`, `intitle:`. Max 500 characters. |
-| `limit` | No | `50` | Max results to return. Range: `1` to `50`. |
-| `start` | No | `0` | Number of results to skip. Use with `limit` to paginate. |
-
-#### Example
-
-```python
-import requests
-
-response = requests.get(
-    "https://duckduckgo-scraper.omkar.cloud/duckduckgo/search",
-    params={"query": "mango", "limit": 10},
-    headers={"API-Key": "YOUR_API_KEY"}
-)
-
-print(response.json())
-```
-
-#### Response
-
-<details>
-<summary>Sample Response (click to expand)</summary>
-
-```json
-{
-  "result_count": 10,
-  "limit": 10,
-  "start": 0,
-  "next": "https://duckduckgo-scraper.omkar.cloud/duckduckgo/search?query=mango&start=10&limit=10",
-  "previous": null,
-  "results": [
-    {
-      "rank": 1,
-      "title": "Mango USA - Sale | Online fashion",
-      "url": "https://shop.mango.com/us/en",
-      "description": "SALE - Discover the latest in fashion, footwear and accessories at Mango. Buy the best looks for this season and dress up to date. Enter NOW!",
-      "icon": "https://external-content.duckduckgo.com/ip3/shop.mango.com.ico",
-      "sub_links": [
-        {
-          "title": "Women",
-          "url": "https://shop.mango.com/us/en/h/women",
-          "description": "SALE - Latest trends in women's fashion. Discover our designs: dresses, tops, jeans, shoes, bags and accessories."
-        },
-        {
-          "title": "Men",
-          "url": "https://shop.mango.com/us/en/h/men",
-          "description": "SALE - Latest trends in men's fashion: suits, shirts, trousers, jackets, jeans and shoes at exclusive prices."
-        }
-      ]
-    },
-    {
-      "rank": 2,
-      "title": "Mango: Nutrition, Health Benefits, and How to Eat It",
-      "url": "https://www.healthline.com/nutrition/mango",
-      "description": "Learn about the nutrients, antioxidants, and potential health benefits of mango, a tropical fruit with a low calorie density. Find out how to enjoy mango in various ways, such as smoothies, salads, or desserts.",
-      "icon": "https://external-content.duckduckgo.com/ip3/www.healthline.com.ico",
-      "date_text": "Jun 2, 2025",
-      "published_at": "2025-06-02T00:00:00.0000000"
-    },
-    {
-      "rank": 3,
-      "title": "Mango - Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Mango",
-      "description": "Learn about the mango, an edible stone fruit produced by the tropical tree Mangifera indica. Discover its history, varieties, characteristics, and culinary and other uses.",
-      "icon": "https://external-content.duckduckgo.com/ip3/en.wikipedia.org.ico"
-    }
-  ],
-  "sponsored": [
-    {
-      "rank": 1,
-      "title": "MANGO Man - Official Website - The best for this season",
-      "url": "https://shop.mango.com/us/en/h/men",
-      "domain": "mango.com",
-      "description": "In Mango Man discover the latest trends in fashion, footwear and accessories. Discover the latest Trends in Men's Fashion. Shop Online the New Collection!",
-      "sub_links": [
-        {
-          "title": "Best Sellers",
-          "url": "https://shop.mango.com/us/en/c/men/best-sellers_6b44c326"
-        },
-        {
-          "title": "New Now - Men",
-          "url": "https://shop.mango.com/us/en/c/men/new-now_a4e1e34a"
-        }
+      "title": "MacBook Air 13-inch and MacBook Air 15-inch - Apple",
+      "link": "https://www.apple.com/macbook-air/",
+      "site_name": "Apple",
+      "description": "MacBook Air laptop with the superfast M5 chip. Lightweight, with all-day battery life. Built for AI and Apple Intelligence.",
+      "sitelinks": [
+        { "title": "Tech Specs", "link": "https://www.apple.com/macbook-air/specs/" },
+        { "title": "Compare", "link": "https://www.apple.com/macbook-air/compare/" }
       ]
     }
   ],
-  "knowledge_panel": {
-    "title": "Mango",
-    "description": "A mango is an edible stone fruit produced by the tropical tree Mangifera indica. It originated in the northeastern part of the Indian subcontinent...",
-    "image": "https://duckduckgo.com/i/2d8ff37011fb6608.jpg",
-    "related": [
-      {
-        "query": "Achaar , South Asian pickles, commonly containing mango and lime.",
-        "url": "https://duckduckgo.com/South_Asian_pickles"
-      },
-      {
-        "query": "Mangoes",
-        "url": "https://duckduckgo.com/c/Mangoes"
-      }
-    ]
+  "ads": [
+    { "rank": 1, "title": "MacBook Air - Apple Official Site - 13\" and 15\" models", "domain": "apple.com", "advertiser": "Apple" }
+  ],
+  "product_ads": [
+    { "title": "13-Inch Macbook Air - Midnight - Apple", "seller": "Apple Store", "price": 1299, "currency": "USD" }
+  ],
+  "knowledge_panel": { "title": "MacBook Air", "type": "computing device", "source": "Wikipedia", "official_website": "https://www.apple.com/macbook-air/" },
+  "ai_answer": {
+    "text": "MacBook Air is Apple’s thin, lightweight laptop line, designed for everyday work, school, and travel.…",
+    "sources": [{ "site": "AppleInsider", "link": "https://appleinsider.com/inside/macbook-air" }]
   },
-  "related_queries": [
-    {
-      "query": "mango mango dessert"
-    },
-    {
-      "query": "mango mango dessert nyc"
-    },
-    {
-      "query": "mango clothing"
-    }
-  ]
+  "related_searches": [{ "query": "macbook air m5" }, { "query": "macbook air price" }]
 }
 ```
 
-</details>
+*Trimmed for readability.*
 
-## Error Handling
+## 🚀 Unlimited Free DuckDuckGo Data — Get It in 60 Seconds
 
-```python
-response = requests.get(
-    "https://duckduckgo-scraper.omkar.cloud/duckduckgo/search",
-    params={"query": "mango"},
-    headers={"API-Key": "YOUR_API_KEY"}
-)
-
-if response.status_code == 200:
-    data = response.json()
-elif response.status_code == 401:
-    # Invalid API key
-    pass
-elif response.status_code == 429:
-    # Rate limit exceeded
-    pass
+1️⃣ Clone and install:
+```bash
+git clone https://github.com/omkarcloud/duckduckgo-scraper
+cd duckduckgo-scraper
+python -m pip install -r requirements.txt
 ```
 
-## FAQs
+2️⃣ Start the API:
+```bash
+python run.py
+```
 
-### What data does the API return?
+No browser and no proxy needed: your own connection is all it takes. Web results past page 1 also need [Node.js](https://nodejs.org) installed, to run DuckDuckGo's small JavaScript check.
 
-**Web Search** returns per result:
-- Rank, title, URL, description, favicon icon
-- Publication date (when available)
-- Sub-links with titles, URLs, and descriptions
+Running thousands of searches from one IP? DuckDuckGo can block that IP for a while. Set `DUCKDUCKGO_PROXY=http://user:pass@host:port` and keep going.
 
-**Additional sections** (when available for the query):
-- **Knowledge panel** — title, description, image, attributes (facts), social links, related topics
-- **Sponsored links** — rank, title, URL, domain, description, sub-links
-- **News** — rank, title, URL, description, publisher, date, image
-- **Related queries** — suggested search queries
+3️⃣ Get your first data:
+```bash
+curl "http://localhost:8000/search?query=macbook%20air"
+```
 
-All in structured JSON. Ready to use in your app.
+```json
+{
+  "query": "macbook air",
+  "region": "us-en",
+  "results": [
+    {
+      "rank": 1,
+      "title": "MacBook Air 13-inch and MacBook Air 15-inch - Apple",
+      "link": "https://www.apple.com/macbook-air/",
+      "domain": "www.apple.com",
+      "site_name": "Apple",
+      "description": "MacBook Air laptop with the superfast M5 chip. Lightweight, with all-day battery life. Built for AI and Apple Intelligence.",
+      "sitelinks": [
+        { "title": "Buy Macbook Air", "link": "https://www.apple.com/shop/buy-mac/macbook-air" }
+      ]
+    }
+  ],
+  "ads": [
+    { "rank": 1, "title": "Macbook Air at Walmart® - Save on Apple Macbook Air", "domain": "walmart.com", "advertiser": "Walmart" }
+  ],
+  "knowledge_panel": { "title": "MacBook Air", "type": "computing device", "official_website": "https://www.apple.com/macbook-air/" }
+}
+```
 
-### How accurate is the data?
+All 6 endpoints are now live at `http://localhost:8000`.
 
-Data is pulled from DuckDuckGo in real time. Every API call fetches live results — not cached or stale data. Rankings, descriptions, and links reflect what DuckDuckGo shows right now.
+## 📚 Endpoints
 
-### How does pagination work?
+6 endpoints cover everything you need.
 
-Use `limit` and `start` parameters. `limit` controls how many results per request (max 50). `start` controls the offset.
+| Endpoint | Path | Returns |
+|---|---|---|
+| Web Search | `/search` | Results with sitelinks, ads, product ads, knowledge panel and AI answer |
+| Search Suggestions | `/search/suggestions` | Up to 8 suggestions from DuckDuckGo's search box as you type |
+| Image Search | `/images/search` | 100 images a page with size, color, type, layout and license filters |
+| Video Search | `/videos/search` | 60 videos a page with duration, views, publisher and date |
+| News Search | `/news/search` | 30 articles a page with source, excerpt and publish time |
+| Places Search | `/places/search` | Up to 20 businesses with phone, website, rating, reviews and hours |
 
-First page: `?query=mango&limit=10` (returns results 0–9).
-Second page: `?query=mango&limit=10&start=10` (returns results 10–19).
+Every search takes a `region` (63 DuckDuckGo regions) and a `safe_search` level. Reading each place's own website for emails and socials (`website_contacts_crawl_mode`) runs on the hosted API only.
 
-The response includes `next` and `previous` URLs so you don't have to build pagination links yourself.
+## 🔍 Exploring Parameters
 
-### Can I use search operators?
+The same API is published on RapidAPI, and its playground is the easiest place to try parameters and see raw responses. Once a request looks right, run it locally for **unlimited free** data.
 
-Yes. DuckDuckGo supports operators like `site:github.com`, `inurl:api`, and `intitle:scraper`. Pass them directly in the `query` parameter, just like you would in the DuckDuckGo search bar.
+1. [Subscribe to the free plan](https://rapidapi.com/OmkarCloud/api/duckduckgo-scraper/pricing) — 1,000 calls/month, no credit card.
+2. [Try the endpoints in the playground](https://rapidapi.com/OmkarCloud/api/duckduckgo-scraper/playground) — every param is pre-filled, so you see real data in one click.
+3. Copy the generated code and replace `https://duckduckgo-scraper.p.rapidapi.com` with `http://localhost:8000`. It will now run against your local API.
 
-### Why DuckDuckGo instead of Google?
+```python
+import requests
 
-DuckDuckGo doesn't personalize results by user history, location biases, or tracking profiles. You get consistent, unbiased search results every time.
+# generated by the playground, host swapped for the local API
+response = requests.get(
+    "http://localhost:8000/places/search",
+    params={"query": "coffee shops in san francisco"},
+)
+print(response.json())
+```
 
-## Rate Limits
+## 💬 Have Questions? We Have Answers.
 
-| Plan | Price | Requests/Month |
-|------|-------|----------------|
-| Free | $0 | 100 |
-| Starter | $16 | 1,500 |
-| Grow | $48 | 5,000 |
-| Scale | $148 | 15,000 |
+You're a developer — we know how hard completing a project can be. So we offer full support: just message us and we'll reply ✅ with a solution within 1 working day.
 
-## Questions? We have answers.
+[![Message Us on WhatsApp about DuckDuckGo Scraper](https://raw.githubusercontent.com/omkarcloud/assets/master/images/whatsapp-us.png)](https://www.omkar.cloud/l/duckduckgo-scraper-github-whatsapp)
 
-Reach out anytime. We will solve your query within 1 working day.
+[![Ask Us by Email about DuckDuckGo Scraper](https://raw.githubusercontent.com/omkarcloud/assets/master/images/ask-on-email.png)](mailto:happy.to.help@omkar.cloud?subject=Help%20with%20DuckDuckGo%20Scraper%20API&body=I%20need%20help%20using%20the%20DuckDuckGo%20Scraper%20API.)
 
-[![Contact Us on WhatsApp about DuckDuckGo Scraper](https://raw.githubusercontent.com/omkarcloud/assets/master/images/whatsapp-us.png)](https://www.omkar.cloud/l/duckduckgo-scraper-github-whatsapp)
+## ⚡ Popular Scrapers by Omkar Cloud
 
-[![Contact Us on Email about DuckDuckGo Scraper](https://raw.githubusercontent.com/omkarcloud/assets/master/images/ask-on-email.png)](mailto:happy.to.help@omkar.cloud?subject=DuckDuckGo%20Scraper%20API%20Question)
+- [**Google Maps Scraper (3,100+ GitHub Stars)**](https://github.com/omkarcloud/google-maps-scraper) — type "dentists in New York", get every business as a ready-to-call lead list: phones, emails, websites & reviews. Up to 100K free leads/month.
+- [**G2 Scraper**](https://www.omkar.cloud/tools/g2-scraper) — G2 product details, ratings & AI-found contacts
+- [**Website Email Contact Scraper**](https://www.omkar.cloud/tools/website-email-contact-scraper) — emails, phones & socials from any website
+- [**AliExpress Scraper**](https://www.omkar.cloud/tools/aliexpress-scraper-api) — live product details, SKU variants, stock & shipping
+- [**Booking Scraper**](https://www.omkar.cloud/tools/booking-scraper) — Booking.com hotels: prices, ratings, rooms & amenities
+- [**Etsy Scraper**](https://www.omkar.cloud/tools/etsy-scraper) — Etsy products: prices, discounts, shops & variations
+
+## ⭐ Love It? [Star It ⭐!](https://github.com/omkarcloud/duckduckgo-scraper)
+
+Star the repo ⭐ and become my star hero!
+
+It's just 1 click, but it means the world to me.
+
+[![Star us on GitHub](https://raw.githubusercontent.com/omkarcloud/google-maps-scraper/master/screenshots/star-us.png)](https://github.com/omkarcloud/duckduckgo-scraper)

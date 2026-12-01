@@ -1,4 +1,3 @@
-
 # Security Policy for the DuckDuckGo Scraper Project
 
 ## Disclaimer
